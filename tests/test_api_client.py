@@ -77,3 +77,29 @@ def test_error_handling_raises_custom_exception(mock_get):
 
     with pytest.raises(TMDBError):
         list(client.get_popular_movies(max_pages=1))
+
+
+@pytest.mark.parametrize(
+    "status_code, expected_message",
+    [
+        (401, "Unauthorized: Invalid API key."),
+        (404, "Requested movie or resource not found."),
+        (403, "Forbidden: Access denied."),
+        (500, "Internal server error."),
+    ],
+)
+@patch("requests.Session.get")
+def test_http_errors_raise_custom_tmdb_error(mock_get, status_code, expected_message):
+    mock_response = MagicMock()
+    mock_response.status_code = status_code
+    mock_response.raise_for_status.side_effect = requests.exceptions.HTTPError(
+        response=mock_response
+    )
+    mock_get.return_value = mock_response
+
+    client = TMDBClient(api_key="fake_api_key")
+
+    with pytest.raises(TMDBError, match=expected_message) as exp_info:
+        client.get_movie_details(100)
+
+    assert exp_info.value.status_code == status_code
