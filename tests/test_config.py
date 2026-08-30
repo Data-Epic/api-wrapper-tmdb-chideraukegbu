@@ -1,4 +1,5 @@
 import pytest
+
 from tmdb.config import ConfigManager
 
 

@@ -1,5 +1,10 @@
 import configparser
 
+# Load environment variables from a .env file
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 class ConfigManager:
     def __init__(self, filepath: str = "pipeline.cfg"):

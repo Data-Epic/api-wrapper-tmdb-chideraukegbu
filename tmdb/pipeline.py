@@ -25,7 +25,6 @@ class Pipeline:
             timeout=_config.timeout,
         )
 
-        # Force evaluation to list if get_popular_movies returns a generator
         popular_movies = list(client.get_popular_movies(max_pages=_config.max_page))
 
         report = {

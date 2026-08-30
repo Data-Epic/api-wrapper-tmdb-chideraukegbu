@@ -19,7 +19,9 @@ class TMDBClient:
     ):
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
-        self.session = requests.Session()
+        self.session = (
+            requests.Session()
+        )  # For connection pooling, cookies and state management
 
         # Automatically append authentication and language to every request.
         self.session.params = {
