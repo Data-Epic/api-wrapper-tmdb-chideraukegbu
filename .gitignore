@@ -16,3 +16,9 @@ movies_report.json
 .DS_Store
 Thumbs.db
 
+# Coverage artifacts
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
